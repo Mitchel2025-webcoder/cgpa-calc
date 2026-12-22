@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Work out your GPA and CGPA on the 5.0 scale.">
+  <title>CGPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>CGPA Calculator</h1>
+    <p>Add your courses and see your CGPA on the 5.0 scale.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a course</h2>
+      <form id="course-form">
+        <label>Course name
+          <input type="text" id="course-name" name="course-name" placeholder="e.g. CSC201" autocomplete="off" required>
+        </label>
+
+        <label>Units
+          <input type="number" id="course-units" name="course-units" min="1" max="6" step="1" inputmode="numeric" placeholder="1 to 6" required>
+        </label>
+
+        <label>Grade
+          <select id="course-grade" name="course-grade" required>
+            <option value="5">A (5)</option>
+            <option value="4">B (4)</option>
+            <option value="3">C (3)</option>
+            <option value="2">D (2)</option>
+            <option value="1">E (1)</option>
+            <option value="0">F (0)</option>
+          </select>
+        </label>
+
+        <button type="submit">Add course</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Your courses</h2>
+      <p id="empty-message">No courses yet. Add your first course above.</p>
+
+      <table id="course-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Course</th>
+            <th scope="col">Units</th>
+            <th scope="col">Grade</th>
+            <th scope="col"><span class="visually-hidden">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="course-list"></tbody>
+      </table>
+
+      <button type="button" id="clear-all" hidden>Clear all courses</button>
+    </section>
+
+    <section class="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Your result</h2>
+      <dl>
+        <dt>CGPA</dt>
+        <dd><output id="gpa">0.00</output></dd>
+
+        <dt>Total units</dt>
+        <dd><output id="total-units">0</output></dd>
+
+        <dt>Class of degree</dt>
+        <dd><output id="degree-class">Not available yet</output></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed by Mitchel Chris.</p>
+  </footer>
+</body>
+</html>
